@@ -1,0 +1,70 @@
+Students : 32033
+Total score : min 5, max 295, distinct 287, max duplicates 276, avg duplicates 111.6
+Histogram (bin width 30, starting at 0) : 156 1081 2725 5275 6945 6843 5172 2750 960 126
+
+[Experiment 1]
+Student total scores (sorted)
+(keys: 100 success + 11 failure, each searched 1000 times)
+
+Method                Avg.Comparisons    Avg.Time(us)
+------------------------------------------------------
+Binary Search         169.77             0.5939
+Interpolation Search  184.77             0.6477
+
+Detail                Success cmp   Failure cmp   Locate cmp   Locate time(us)   Probes
+Binary Search         186.84        14.55         7.50         0.0416            7.50
+Interpolation Search  204.47        5.64          22.50        0.1403            7.45
+
+[Supplementary] Same size, total scores replaced by uniform random values 0~297
+Uniform totals (sorted)
+(keys: 100 success + 0 failure, each searched 1000 times)
+
+Method                Avg.Comparisons    Avg.Time(us)
+------------------------------------------------------
+Binary Search         115.44             0.3856
+Interpolation Search  113.57             0.3787
+
+Detail                Success cmp   Failure cmp   Locate cmp   Locate time(us)   Probes
+Binary Search         115.44        0.00          7.29         0.0383            7.29
+Interpolation Search  113.57        0.00          5.42         0.0247            1.80
+
+[Experiment 2]
+(keys: 100 success + 11 failure, each searched 200 times, index build repeated 500 times)
+
+Index Size (m)    Avg.Comparisons    Avg.Time(us)
+------------------------------------------------
+1                 14898.05           48.9103
+2                 7251.27            26.1174
+5                 3356.82            10.9502
+10                1743.23            6.3326
+20                925.59             2.9841
+50                486.90             1.5815
+100               360.74             1.1501
+150               342.25             0.9245
+200               333.52             1.0288
+300               356.25             1.2212
+500               432.45             1.3427
+1000              656.16             2.0653
+2000              1126.53            3.9608
+5000              2555.61            8.4163
+
+Detail (m)   Table cmp   Block cmp   Duplicate cmp   Table time(us)   Build time(us)
+1            1.00        14735.69    161.36          0.0046           0.0084
+2            1.50        7088.41     161.36          0.0077           0.0192
+5            2.87        3192.59     161.36          0.0114           0.0474
+10           5.27        1576.59     161.36          0.0281           0.0944
+20           10.07       754.15      161.36          0.0484           0.1878
+50           24.41       301.13      161.36          0.1010           0.4756
+100          48.32       151.06      161.36          0.1939           0.8398
+150          72.18       108.71      161.36          0.2364           1.1852
+200          96.12       76.05       161.36          0.3589           1.9490
+300          143.92      50.97       161.36          0.5875           2.8806
+500          239.51      31.58       161.36          0.8368           4.7850
+1000         478.52      16.28       161.36          1.6835           10.6294
+2000         956.54      8.63        161.36          3.6038           20.5204
+5000         2390.68     3.58        161.36          8.4918           58.3644
+
+Best Index Size (fewest comparisons, m = 1~2000) : 149 (317.34 comparisons)
+Best Index Size (shortest time, among the table above) : 150
+
+All search results verified : YES
